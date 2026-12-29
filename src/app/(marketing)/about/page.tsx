@@ -47,6 +47,52 @@ export default function AboutPage() {
       </div>
     </header>
 
+    <section aria-labelledby="administrator-heading" className="section-spacing">
+      <div className="page-container grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
+        <Reveal>
+          <p className="about-section-number">PAP Administrator</p>
+          <h2 id="administrator-heading" className="mt-4">High Chief (Dr.) Dennis Brutu Otuaro</h2>
+          <p className="mt-5 leading-8 text-muted">
+            <strong>Dr. Dennis Brutu Otuaro</strong> is a Nigerian public administrator, development scholar, and peace advocate who has served as the Administrator of the Presidential Amnesty Programme (PAP) since March 14, 2024.
+          </p>
+          <h3 className="mt-8 text-xl">Background</h3>
+          <p className="mt-3 leading-8 text-muted">
+            A native of Gbaramatu Kingdom in Delta State—where he holds the traditional title of <em>Ibe-Uyadonwei</em>—Dr. Otuaro holds a PhD in Comparative Politics and Development Studies from the University of Benin. Before his appointment, he held key roles at the NDDC, DESOPADEC, and the Delta State Waterways Security Council.
+          </p>
+        </Reveal>
+        <Reveal className="about-focus-card">
+          <h3 className="text-2xl">Key Achievements at the PAP</h3>
+          <p className="mt-4 leading-7 text-muted">Since taking office, Dr. Otuaro has refocused the agency on human capital development, transparency, and regional stability.</p>
+          <ul className="mt-5 space-y-5 leading-7 text-muted">
+            <li><strong className="block text-primary">Expanded Scholarships</strong>
+              Scaled up formal education from roughly 2,000 inherited students to deploying over 12,900 scholars in Nigerian universities, alongside sponsoring hundreds of postgraduate students in the UK (producing over 130 master’s graduates in a single cohort).
+            </li>
+            <li><strong className="block text-primary">Digital &amp; Merit Reforms</strong>
+              Reopened the scholarship portal for direct, merit-based applications and distributed thousands of laptops—including 1,282 in late 2026—to support beneficiaries’ studies.
+            </li>
+            <li><strong className="block text-primary">Vocational Training &amp; Anti-Fraud Cleanup</strong>
+              Trained specialized aviation and maritime professionals while enforcing BVN verification across over 12,400 records to eliminate ghost beneficiaries and payment fraud.
+            </li>
+            <li><strong className="block text-primary">Grassroots Peacebuilding</strong>
+              Engaged traditional rulers, youths, and ex-agitator camps across the Niger Delta—resolving over 100 camp disputes to sustain peace and boost crude oil production.
+            </li>
+          </ul>
+        </Reveal>
+      </div>
+    </section>
+
+    <section aria-labelledby="programme-heading" className="section-spacing bg-[#18283f] text-white">
+      <div className="page-container grid gap-6 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
+        <Reveal>
+          <h2 id="programme-heading">What is the Presidential Amnesty Programme (PAP)?</h2>
+        </Reveal>
+        <Reveal className="space-y-5 leading-8 text-white/90">
+          <p>Established in June 2009 by the Federal Government of Nigeria, the Presidential Amnesty Programme (PAP) is a peacebuilding initiative created to end armed militancy and stabilize the Niger Delta region.</p>
+          <p>Over 30,000 former agitators surrendered their weapons in exchange for a presidential pardon and structured state support. Built on a Disarmament, Demobilization, Rehabilitation, and Reintegration (DDR) framework, the PAP goes beyond monthly stipends—equipping ex-agitators and youths from impacted Niger Delta communities with formal education, vocational training, and business support so they can build sustainable, peaceful livelihoods.</p>
+        </Reveal>
+      </div>
+    </section>
+
     <section aria-labelledby="purpose-heading" className="section-spacing">
       <div className="page-container">
         <Reveal className="mb-10 max-w-2xl"><p className="text-xs font-semibold uppercase tracking-[.16em] text-primary">Our purpose</p><h2 id="purpose-heading" className="mt-4">More than a lesson learned.</h2><p className="mt-5 text-muted">A stronger foundation for your studies. A clearer direction for the life ahead.</p></Reveal>
