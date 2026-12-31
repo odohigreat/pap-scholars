@@ -1,5 +1,7 @@
 "use client";
 
+import { YouTubePlayer } from "./youtube-player";
+import { youtubeId } from "../youtube";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -62,6 +64,7 @@ export function CoursePlayer({ course, lessonId, initialCompleted }: { course: L
   const lessons = course.modules.flatMap(module => module.lessons);
   const index = lessons.findIndex(lesson => lesson.id === lessonId);
   const lesson = lessons[index];
+  const videoId = youtubeId(lesson.videoSrc ?? "");
   const currentModule = course.modules.find(item => item.lessons.some(item => item.id === lessonId))!;
   const isComplete = done.includes(lessonId);
   const completedCount = lessons.filter(item => done.includes(item.id)).length;
@@ -86,11 +89,13 @@ export function CoursePlayer({ course, lessonId, initialCompleted }: { course: L
         </nav>
         <div className="learning-course-heading"><div><p className="learning-eyebrow">YOUR CLASSROOM · SELF-PACED COURSE</p><h1>{course.title}</h1></div></div>
         <div className="learning-position"><span>{currentModule.title}</span><span>Lesson {index + 1} / {lessons.length}</span></div>
-        {lesson.videoSrc && <div className="learning-video">
+        {lesson.videoSrc && <div className="learning-video min-h-[200px]">
+          {videoId ? <YouTubePlayer id={videoId} title={lesson.title} /> : (
           <video key={lesson.id} controls playsInline preload="metadata" poster={course.poster} onError={() => setFailedVideo(lesson.id)} aria-label={`${lesson.title} video`}>
             <source src={lesson.videoSrc} type="video/mp4" />
             Your browser does not support video playback.
           </video>
+          )}
         </div>}
         <p className="learning-video-note">{failedVideo === lesson.id ? "Video unavailable. Please try again later." : lesson.videoSrc ? "Press play when you’re ready." : "Read the lesson below to get started."}</p>
         <motion.section key={lesson.id} initial={false} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.18 }} className="learning-lesson" aria-labelledby="lesson-title">

@@ -1,3 +1,4 @@
+import { YouTubePlayer } from "@/features/learn/components/youtube-player";
 import { getStudentEnrollments } from "@/features/enrollments/server";
 import type { Metadata } from "next";
 import { marketingTheme } from "@/config/marketing-theme";
@@ -30,6 +31,22 @@ export default async function CoursesPage() {
       </div>
     </header>
     <div className="border-b border-border bg-white"><div className="page-container grid grid-cols-3 gap-4 py-6"><div><span className="block text-xl font-semibold text-primary">{courses.length}</span><span className="text-xs text-muted">Courses to explore</span></div><div><span className="block text-xl font-semibold text-primary">{new Set(courses.map(course => course.category)).size}</span><span className="text-xs text-muted">Learning areas</span></div><div><span className="block text-xl font-semibold text-primary">Your pace</span><span className="text-xs text-muted">Flexible study</span></div></div></div>
+    <section id="staying-sharp" aria-labelledby="featured-video-title" className="page-container pt-10 sm:pt-14">
+      <div className="grid overflow-hidden rounded-card bg-[#18283f] text-white lg:grid-cols-[3fr_2fr]">
+        <div className="min-w-0 bg-black">
+          <YouTubePlayer id="RMt6D0oxBDg" title="Staying Sharp: How to Use AI for Learning" />
+        </div>
+        <div className="self-center p-6 sm:p-9">
+          <p className="text-xs font-semibold uppercase tracking-[.16em] text-[#e8c98e]">Featured video course</p>
+          <h2 id="featured-video-title" className="mt-4 text-2xl sm:text-3xl">Staying Sharp: How to Use AI for Learning</h2>
+          <p className="mt-3 text-sm text-white/80">Cynthia Bailey · Stanford Online · CS193T Lecture 8</p>
+          <p className="mt-5 leading-7">Learn how to use AI for practice and feedback while keeping the hard work of solving problems in your own hands.</p>
+          {courses.some(course => course.id === "staying-sharp") && (
+            <Link href="/courses/staying-sharp" className="btn btn-secondary mt-5">View course details</Link>
+          )}
+        </div>
+      </div>
+    </section>
     <section aria-labelledby="all-courses-heading" className="page-container pt-10 sm:pt-14">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-3"><div><p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--support-green)]">MAKE ROOM FOR GROWTH</p><h2 id="all-courses-heading" className="text-2xl sm:text-3xl">Explore all courses</h2></div><p className="text-xs text-muted">Estimated durations</p></div>
       <CatalogueBrowser courses={courses} enrollments={enrollments} />
